@@ -19,6 +19,30 @@ php -S 127.0.0.1:8799 -t public_html   # then open http://127.0.0.1:8799
 - Pages: Home, Services, Projects, About, Contact (with a working, validated PHP form + honeypot).
   The form uses PHP `mail()`; swap for SMTP/PHPMailer on the production host.
 
+### Logo — two marks, familiar one by default
+
+The site serves the firm's **existing** wordmark by default, so a first visit reads as *their*
+site. A proposed alternative mark ships alongside it and can be revealed deliberately.
+
+| URL | Shows |
+|-----|-------|
+| any page, no parameter | the firm's existing wordmark *(what a cold visitor sees)* |
+| `?logo=offer` | the proposed mark |
+| `?logo=original` | back to the existing wordmark |
+
+Append the parameter to any page — e.g. `http://127.0.0.1:8799/index.php?logo=offer`. The choice
+applies site-wide and persists in a cookie, so you can flip it once and then click through every
+page normally. Anything that isn't a known key falls back to the default.
+
+To change what *everyone* sees, set `'logo' => 'offer'` in
+[`inc/config.php`](public_html/inc/config.php) — the toggle is only a per-visitor override.
+
+> ⚠️ The cookie lasts 30 days. If you preview `?logo=offer` on the machine you later present from,
+> load `?logo=original` once before the meeting or the client will see the proposed mark.
+
+Each mark is sized independently (the proposed one is squarer and more detailed, so it renders
+taller). Files, sizing, and how to regenerate: [assets/img/README.md](public_html/assets/img/README.md).
+
 ## Docs (the plan behind the build)
 1. [01-audit.md](01-audit.md) — production-readiness review of the current live site.
 2. [02-research.md](02-research.md) — civil-engineering industry trust markers & web conventions.

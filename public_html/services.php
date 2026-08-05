@@ -22,7 +22,7 @@ $svc_icons = ['permitting' => 'permitting', 'design' => 'design', 'construction'
   <div class="container split">
     <?php if ($i % 2): ?>
       <div class="bio">
-        <div class="icon" style="width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:rgba(232,115,42,.12);color:var(--accent);margin-bottom:18px"><?= icon($svc_icons[$s['slug']], 28) ?></div>
+        <div class="icon icon--lg"><?= icon($svc_icons[$s['slug']], 28) ?></div>
         <h2><?= htmlspecialchars($s['title']) ?></h2>
         <p class="lead" style="margin-bottom:18px"><?= htmlspecialchars($s['lead']) ?></p>
         <ul class="contact-list">
@@ -34,7 +34,7 @@ $svc_icons = ['permitting' => 'permitting', 'design' => 'design', 'construction'
     <?php else: ?>
       <div class="headshot" style="aspect-ratio:4/3"><span class="ph">[ <?= htmlspecialchars($s['title']) ?> project photo ]</span></div>
       <div class="bio">
-        <div class="icon" style="width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:rgba(232,115,42,.12);color:var(--accent);margin-bottom:18px"><?= icon($svc_icons[$s['slug']], 28) ?></div>
+        <div class="icon icon--lg"><?= icon($svc_icons[$s['slug']], 28) ?></div>
         <h2><?= htmlspecialchars($s['title']) ?></h2>
         <p class="lead" style="margin-bottom:18px"><?= htmlspecialchars($s['lead']) ?></p>
         <ul class="contact-list">

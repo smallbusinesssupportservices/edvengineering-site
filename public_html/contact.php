@@ -59,7 +59,7 @@ $f = fn($k) => htmlspecialchars($old[$k] ?? '');
 </section>
 
 <section class="section">
-  <div class="container split" style="grid-template-columns:1fr 1fr;align-items:start;gap:56px">
+  <div class="container split split--even">
     <!-- Contact details -->
     <div>
       <h2>Reach us directly</h2>
@@ -85,7 +85,7 @@ $f = fn($k) => htmlspecialchars($old[$k] ?? '');
           <div>
             <label for="name">Name *</label>
             <input id="name" name="name" value="<?= $f('name') ?>" required>
-            <?php if (!empty($errors['name'])): ?><small style="color:#b42318"><?= $errors['name'] ?></small><?php endif; ?>
+            <?php if (!empty($errors['name'])): ?><small class="field-error"><?= $errors['name'] ?></small><?php endif; ?>
           </div>
           <div>
             <label for="company">Company / Agency</label>
@@ -96,7 +96,7 @@ $f = fn($k) => htmlspecialchars($old[$k] ?? '');
           <div>
             <label for="email">Email *</label>
             <input id="email" name="email" type="email" value="<?= $f('email') ?>" required>
-            <?php if (!empty($errors['email'])): ?><small style="color:#b42318"><?= $errors['email'] ?></small><?php endif; ?>
+            <?php if (!empty($errors['email'])): ?><small class="field-error"><?= $errors['email'] ?></small><?php endif; ?>
           </div>
           <div>
             <label for="phone">Phone</label>
@@ -116,7 +116,7 @@ $f = fn($k) => htmlspecialchars($old[$k] ?? '');
         <div>
           <label for="message">About your project *</label>
           <textarea id="message" name="message" required><?= $f('message') ?></textarea>
-          <?php if (!empty($errors['message'])): ?><small style="color:#b42318"><?= $errors['message'] ?></small><?php endif; ?>
+          <?php if (!empty($errors['message'])): ?><small class="field-error"><?= $errors['message'] ?></small><?php endif; ?>
         </div>
         <!-- honeypot -->
         <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">

@@ -1,4 +1,4 @@
-<?php /** Shared CTA band + footer. Expects $cfg in scope (set by header.php). */ ?>
+<?php /** Shared CTA band + footer. Expects $cfg and $logo in scope (set by header.php). */ ?>
 </main>
 
 <section class="cta-band section section--tight">
@@ -6,7 +6,7 @@
     <h2>Have a water or wastewater project?</h2>
     <p>Tell us about it and we'll get back to you within one business day.</p>
     <div class="hero-actions" style="justify-content:center;margin-top:22px">
-      <a class="btn btn--outline" href="/contact.php">Request a Proposal</a>
+      <a class="btn btn--primary" href="/contact.php">Request a Proposal</a>
       <a class="btn btn--ghost" href="tel:<?= $cfg['phone_href'] ?>">Call <?= $cfg['phone'] ?></a>
     </div>
   </div>
@@ -16,7 +16,12 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="/index.php" style="color:#fff">EDV<span>.</span> Engineering</a>
+        <a class="brand brand--footer" href="/index.php">
+          <img src="<?= htmlspecialchars($logo['dark']) ?>?v=<?= urlencode($cfg['asset_ver']) ?>"
+               alt="<?= htmlspecialchars($cfg['legal_name']) ?>"
+               width="<?= (int) $logo['w'] ?>" height="<?= (int) $logo['h'] ?>"
+               loading="lazy" decoding="async">
+        </a>
         <p style="margin-top:14px;max-width:34ch"><?= htmlspecialchars($cfg['tagline']) ?> serving the <?= htmlspecialchars($cfg['region']) ?>.</p>
         <div class="footer-badges">
           <?php foreach ($cfg['affiliations'] as $a): ?><span><?= htmlspecialchars($a) ?></span><?php endforeach; ?>
@@ -44,7 +49,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; <?= date('Y') ?> <?= htmlspecialchars($cfg['firm']) ?>. All rights reserved. <?= htmlspecialchars($cfg['pe_license']) ?>.</span>
+      <span>&copy; <?= date('Y') ?> <?= htmlspecialchars($cfg['legal_name']) ?>. All rights reserved. <?= htmlspecialchars($cfg['pe_license']) ?>.</span>
       <span>Licensed in <?= htmlspecialchars($cfg['licensed_in']) ?></span>
     </div>
   </div>

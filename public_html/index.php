@@ -10,15 +10,17 @@ $svc_icons = ['permitting' => 'permitting', 'design' => 'design', 'construction'
 
 <!-- HERO -->
 <section class="hero">
-  <div class="container hero-inner">
-    <p class="eyebrow">Serving the <?= htmlspecialchars($cfg['region']) ?></p>
-    <h1>Water &amp; wastewater engineering for the South Carolina Lowcountry.</h1>
-    <p>For over a decade, EDV Engineering has designed, permitted, and delivered water and
-       wastewater systems for Lowcountry communities, utilities, and developers — from pipelines
-       and pump stations to treatment plants.</p>
-    <div class="hero-actions">
-      <a class="btn btn--primary" href="/contact.php">Request a Proposal</a>
-      <a class="btn btn--ghost" href="tel:<?= $cfg['phone_href'] ?>"><?= icon('phone', 18) ?> Call <?= $cfg['phone'] ?></a>
+  <div class="container">
+    <div class="hero-inner">
+      <p class="eyebrow">Serving the <?= htmlspecialchars($cfg['region']) ?></p>
+      <h1>Water &amp; wastewater engineering for the South Carolina Lowcountry.</h1>
+      <p>For over a decade, EDV Engineering has designed, permitted, and delivered water and
+         wastewater systems for Lowcountry communities, utilities, and developers — from pipelines
+         and pump stations to treatment plants.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="/contact.php">Request a Proposal</a>
+        <a class="btn btn--ghost" href="tel:<?= $cfg['phone_href'] ?>"><?= icon('phone', 18) ?> Call <?= $cfg['phone'] ?></a>
+      </div>
     </div>
   </div>
 </section>

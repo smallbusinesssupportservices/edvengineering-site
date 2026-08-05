@@ -6,11 +6,36 @@
 
 return [
     // --- Firm identity -----------------------------------------------------
-    'firm'        => 'EDV Engineering',
+    'firm'        => 'EDV Engineering',           // short form: titles & prose
+    'legal_name'  => 'EDV Engineering LLC',       // logo alt text & copyright line
     'tagline'     => 'Water & Wastewater Civil Engineering',
     'region'      => 'South Carolina Lowcountry',
     'founded'     => '[20XX]',          // PLACEHOLDER: founding year
     'years'       => '10+',             // PLACEHOLDER: years in business
+
+    // Cache-buster for /assets/*. No build step here, so bump this by hand
+    // whenever CSS or an asset changes — otherwise returning visitors get new
+    // markup against a stale stylesheet.
+    'asset_ver'   => '2026-08-04',
+
+    // --- Logo -------------------------------------------------------------
+    // Which mark to serve by default. Append ?logo=<key> to any URL to switch
+    // for that visitor; it sticks in a cookie. See inc/logo.php.
+    // 'w'/'h' are each file's true intrinsic size, so the browser reserves the
+    // right box — the two marks have different aspect ratios.
+    'logo'  => 'original',
+    'logos' => [
+        'original' => [
+            'light' => '/assets/img/logo/edv-wordmark.png',
+            'dark'  => '/assets/img/logo/edv-wordmark-white.png',
+            'w' => 344, 'h' => 128,
+        ],
+        'offer' => [
+            'light' => '/assets/img/logo/edv-offer.png',
+            'dark'  => '/assets/img/logo/edv-offer-white.png',
+            'w' => 304, 'h' => 178,
+        ],
+    ],
 
     // --- Contact (single biggest conversion fix — fill these in) -----------
     'phone'       => '(843) 000-0000',                  // PLACEHOLDER

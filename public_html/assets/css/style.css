@@ -1,7 +1,20 @@
 /* EDV Engineering — design system
-   Navy / white / slate with a single warm accent. Modern, trust-forward. */
+   Derived from the EDV wordmark. The logo blue is hsl(208.5, 55%, 51%) and the
+   whole neutral ramp already sat on that same hue, so the palette is one hue
+   family plus a single warm accent reserved for actions. */
 
 :root {
+  /* --- Brand: every stop is hsl(208.5, 55%, L), the wordmark's own hue.
+         --brand IS the logo blue exactly; --brand-100 IS its highlight. --- */
+  --brand-100: #cfe2f3;   /* LOGO HIGHLIGHT — icon tiles                      */
+  --brand-200: #c8dcef;   /* placeholder gradients                            */
+  --brand:     #3d85c6;   /* LOGO BLUE — only 3.91:1 on white.
+                             Icons, borders and >=24px display text ONLY.
+                             NEVER body text — reach for --brand-700.         */
+  --brand-700: #2e699e;   /* 5.78:1 — links, eyebrows, meta, role labels      */
+  --brand-800: #25547e;   /* 7.93:1 — CTA band, thumb + hero gradients        */
+
+  /* --- Ink & neutrals: already on hue 208, unchanged --- */
   --navy: #0f2a43;
   --navy-700: #163a5a;
   --navy-deep: #0a1e30;
@@ -11,12 +24,37 @@
   --gray-100: #e8edf1;
   --line: #dde4ea;
   --white: #ffffff;
-  --accent: #e8732a;       /* engineering orange — CTAs only */
-  --accent-700: #cf5f1c;
+
+  /* rgb triples so gradients and shadows stop re-typing the navy */
+  --navy-rgb: 15, 42, 67;
+  --navy-deep-rgb: 10, 30, 48;
+
+  /* --- Text on dark surfaces --- */
+  --on-dark:       #eef3f8;
+  --on-dark-muted: #cdd9e4;
+  --on-dark-soft:  #b9c7d4;
+  --on-dark-dim:   #9fb2c2;
+
+  /* --- Action accent: hue 28.5, the exact complement of the logo hue.
+         Reserved for the primary button, the project tag and the focus ring. */
+  --accent:     #e8852c;  /* fills only; its label must be --accent-ink       */
+  --accent-400: #ea903e;  /* hover                                            */
+  --accent-700: #c16715;  /* 4.02:1 — borders & focus ring ONLY, never text   */
+  --accent-700-rgb: 193, 103, 21;
+  --accent-ink: #0a1e30;  /* label on --accent — 6.30:1                       */
+
+  /* --- Feedback --- */
+  --ok:  #157347;  --ok-bg:  #e7f6ef;  --ok-line:  #b6e2cd;
+  --err: #b42318;  --err-bg: #fdecea;  --err-line: #f5c2bd;
+
+  /* --- Shape & layout --- */
   --radius: 14px;
-  --shadow: 0 10px 30px rgba(15, 42, 67, 0.08);
-  --shadow-lg: 0 20px 50px rgba(15, 42, 67, 0.16);
+  --shadow: 0 10px 30px rgba(var(--navy-rgb), 0.08);
+  --shadow-lg: 0 20px 50px rgba(var(--navy-rgb), 0.16);
   --max: 1160px;
+  --header-h: 84px;   /* the mobile nav panel hangs off this — never hard-code */
+  --brand-h: 56px;
+  --brand-footer-h: 64px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -38,21 +76,34 @@ h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); margin: 0 0 .5em; }
 h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin: 0 0 .4em; }
 h3 { font-size: 1.2rem; margin: 0 0 .3em; }
 p  { margin: 0 0 1rem; }
-a  { color: var(--accent-700); text-decoration: none; }
+a  { color: var(--brand-700); text-decoration: none; }
 a:hover { text-decoration: underline; }
 img { max-width: 100%; display: block; }
+
+/* The site had no focus styling outside form inputs (WCAG 2.4.7). It matters
+   more now that the brand is an image-only link. */
+:focus-visible { outline: 2px solid var(--accent-700); outline-offset: 3px; border-radius: 4px; }
+
+/* scroll-behavior:smooth + a sticky header drops every in-page anchor target
+   underneath the header. Keep anchors clear of it. */
+[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 
 .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .section { padding: 84px 0; }
 .section--tight { padding: 56px 0; }
 .section--gray { background: var(--gray-50); }
-.section--navy { background: var(--navy); color: #d7e1ea; }
-.section--navy h2 { color: #fff; }
+.section--navy { background: var(--navy); color: var(--on-dark-muted); }
+.section--navy h2 { color: var(--white); }
 .lead { font-size: 1.15rem; color: var(--slate); max-width: 52ch; }
 .eyebrow {
   text-transform: uppercase; letter-spacing: .14em; font-size: .78rem;
-  font-weight: 700; color: var(--accent); margin: 0 0 .6rem;
+  font-weight: 700; color: var(--brand-700); margin: 0 0 .6rem;
 }
+/* --brand-700 is tuned for white; on a dark surface it drops to 2.93:1.
+   font-size is restated because `.hero p` (0,1,1) outranks `.eyebrow` (0,1,0)
+   and was inflating the hero eyebrow to 1.2rem with .14em tracking. */
+.hero .eyebrow, .section--navy .eyebrow { color: var(--brand-200); }
+.hero .eyebrow { font-size: .78rem; max-width: none; }
 .center { text-align: center; }
 .center .lead { margin-left: auto; margin-right: auto; }
 
@@ -64,12 +115,24 @@ img { max-width: 100%; display: block; }
   transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
 }
 .btn:hover { text-decoration: none; transform: translateY(-2px); }
-.btn--primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(232,115,42,.35); }
-.btn--primary:hover { background: var(--accent-700); color: #fff; }
-.btn--ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
-.btn--ghost:hover { background: rgba(255,255,255,.12); color: #fff; }
-.btn--outline { background: #fff; color: var(--navy); border-color: var(--line); }
+/* --accent is only 2.68:1 against white, below the 3:1 WCAG 1.4.11 wants for a
+   control's own boundary, so the button carries a darker border to define it. */
+.btn--primary {
+  background: var(--accent); color: var(--accent-ink);
+  border-color: var(--accent-700); box-shadow: 0 8px 20px rgba(var(--accent-700-rgb), .28);
+}
+.btn--primary:hover { background: var(--accent-400); color: var(--accent-ink); }
+.btn--ghost { background: transparent; color: var(--white); border-color: rgba(255,255,255,.5); }
+.btn--ghost:hover { background: rgba(255,255,255,.12); color: var(--white); }
+.btn--outline { background: var(--white); color: var(--navy); border-color: var(--line); }
 .btn--outline:hover { border-color: var(--navy); color: var(--navy); }
+
+/* The proposed mark is squarer (1.71:1 vs 2.69:1) and carries fine blueprint
+   linework, so it needs more height to stay legible. Being squarer it is still
+   no wider than the wordmark at these sizes, so the header keeps fitting.
+   :root.logo-offer (0,2,0) — NOT a bare .logo-offer, which ties with :root
+   (0,1,0) and would then be decided by source order inside each media query. */
+:root.logo-offer { --header-h: 104px; --brand-h: 76px; --brand-footer-h: 88px; }
 
 /* --- Header --- */
 .site-header {
@@ -77,27 +140,43 @@ img { max-width: 100%; display: block; }
   background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
-.brand { display: flex; align-items: baseline; gap: .55rem; font-weight: 800; color: var(--navy); font-size: 1.25rem; letter-spacing: -0.02em; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--header-h); }
+/* Keep .header-inner at exactly three flex children — a fourth silently
+   redistributes the whole header — so the descriptor rides in this wrapper. */
+/* flex:none — without it the header squeezes the logo horizontally while the
+   CSS height holds, silently distorting the wordmark at mid widths. */
+.brand-lockup { display: flex; align-items: center; gap: 12px; flex: none; }
+.brand { display: inline-flex; align-items: center; }
 .brand:hover { text-decoration: none; }
-.brand span { color: var(--accent); }
-.brand small { font-weight: 600; font-size: .7rem; color: var(--slate); letter-spacing: .02em; }
+/* width:auto is required, not polish: `img` above sets max-width without
+   height:auto, so height alone would leave width pinned to the HTML attribute
+   and letterbox the wordmark. */
+.brand img { height: var(--brand-h); width: auto; }
+.brand--footer img { height: var(--brand-footer-h); }
+.brand-tag {
+  border-left: 1px solid var(--line); padding-left: 12px;
+  color: var(--slate); font-size: .72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em; white-space: nowrap;
+}
 .nav { display: flex; align-items: center; gap: 28px; }
 .nav a { color: var(--ink); font-weight: 600; font-size: .96rem; }
-.nav a:hover { color: var(--accent-700); text-decoration: none; }
-.nav a.active { color: var(--accent-700); }
+.nav a:hover { color: var(--brand-700); text-decoration: none; }
+.nav a.active { color: var(--brand-700); }
 .header-cta { display: flex; align-items: center; gap: 16px; }
+/* Header only — a wrapped label would burst the fixed-height bar. Body buttons
+   must stay wrappable; some service CTAs are a full sentence long. */
+.header-cta .btn { white-space: nowrap; }
 .header-cta .tel { font-weight: 700; color: var(--navy); white-space: nowrap; }
-.header-cta .tel:hover { color: var(--accent-700); text-decoration: none; }
+.header-cta .tel:hover { color: var(--brand-700); text-decoration: none; }
 .nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--navy); margin: 5px 0; transition: .2s; }
 
 /* --- Hero --- */
 .hero {
-  position: relative; color: #eef3f8; overflow: hidden;
+  position: relative; color: var(--on-dark); overflow: hidden;
   background:
-    linear-gradient(120deg, rgba(10,30,48,.92) 0%, rgba(15,42,67,.78) 55%, rgba(15,42,67,.55) 100%),
-    radial-gradient(1200px 600px at 80% -10%, #1c4d73 0, transparent 60%),
+    linear-gradient(120deg, rgba(var(--navy-deep-rgb),.92) 0%, rgba(var(--navy-rgb),.78) 55%, rgba(var(--navy-rgb),.55) 100%),
+    radial-gradient(1200px 600px at 80% -10%, var(--brand-800) 0, transparent 60%),
     var(--navy-deep);
 }
 /* swap the gradient above for a real project/drone photo:
@@ -108,9 +187,17 @@ img { max-width: 100%; display: block; }
                     linear-gradient(90deg, transparent 95%, rgba(255,255,255,.4) 0);
   background-size: 44px 44px;
 }
-.hero-inner { position: relative; z-index: 1; padding: 96px 0 84px; max-width: 720px; }
-.hero h1 { color: #fff; }
-.hero p { color: #cdd9e4; font-size: 1.2rem; max-width: 56ch; }
+/* padding-block, NOT the padding shorthand — this element is `container
+   hero-inner`, and a shorthand here zeroes .container's side gutters, pushing
+   hero text to the screen edge and out of line with every other section. */
+/* Sits INSIDE .container rather than sharing the element with it. Combining
+   the two meant this rule's padding shorthand zeroed the container's side
+   gutters (hero text ran to the screen edge) and its max-width shrank the
+   container itself, so `margin:0 auto` centred the hero away from every other
+   section. Separate elements: .container owns the gutter, this owns the measure. */
+.hero-inner { position: relative; z-index: 1; padding-block: 96px 84px; max-width: 720px; }
+.hero h1 { color: var(--white); }
+.hero p { color: var(--on-dark-muted); font-size: 1.2rem; max-width: 56ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 
 /* --- Trust strip --- */
@@ -119,8 +206,8 @@ img { max-width: 100%; display: block; }
   display: flex; flex-wrap: wrap; gap: 14px 36px; align-items: center; justify-content: center;
   padding-top: 18px; padding-bottom: 18px;
 }
-.trust-strip .item { display: flex; align-items: center; gap: 10px; color: #b9c7d4; font-weight: 600; font-size: .92rem; }
-.trust-strip .item svg { color: var(--accent); flex: none; }
+.trust-strip .item { display: flex; align-items: center; gap: 10px; color: var(--on-dark-soft); font-weight: 600; font-size: .92rem; }
+.trust-strip .item svg { color: var(--brand); flex: none; }
 
 /* --- Cards grid --- */
 .grid { display: grid; gap: 24px; }
@@ -128,14 +215,16 @@ img { max-width: 100%; display: block; }
 .grid--2 { grid-template-columns: repeat(2, 1fr); }
 
 .card {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 30px; box-shadow: var(--shadow); transition: transform .18s ease, box-shadow .18s ease;
 }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-.card .icon {
+/* Standalone, not `.card .icon` — services.php uses these outside a card. */
+.icon {
   width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center;
-  background: rgba(232,115,42,.12); color: var(--accent); margin-bottom: 18px;
+  background: var(--brand-100); color: var(--brand-700); margin-bottom: 18px;
 }
+.icon--lg { width: 56px; height: 56px; }
 .card ul { margin: 14px 0 0; padding-left: 18px; color: var(--slate); }
 .card ul li { margin-bottom: 6px; }
 .card .card-link { display: inline-block; margin-top: 16px; font-weight: 700; }
@@ -144,49 +233,56 @@ img { max-width: 100%; display: block; }
 .project { overflow: hidden; padding: 0; }
 .project .thumb {
   height: 190px; position: relative;
-  background: linear-gradient(135deg, var(--navy) 0%, #20517d 100%);
+  background: linear-gradient(135deg, var(--navy) 0%, var(--brand-800) 100%);
   display: grid; place-items: center;
 }
 /* swap .thumb background for: url('/assets/img/projects/xxx.jpg') center/cover */
 .project .thumb .tag {
-  position: absolute; top: 14px; left: 14px; background: var(--accent); color: #fff;
+  position: absolute; top: 14px; left: 14px; background: var(--accent); color: var(--accent-ink);
   font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
   padding: 5px 10px; border-radius: 6px;
 }
-.project .thumb .ph { color: rgba(255,255,255,.55); font-size: .8rem; font-weight: 600; }
+/* .72 not .55 — the thumb is a gradient, and at its light end .55 fell to 3.63:1 */
+.project .thumb .ph { color: rgba(255,255,255,.72); font-size: .8rem; font-weight: 600; }
 .project .body { padding: 24px; }
-.project .meta { color: var(--accent-700); font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; }
+.project .meta { color: var(--brand-700); font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; }
 .project .body p { color: var(--slate); margin-bottom: .5rem; }
 .project .result { color: var(--ink); font-weight: 600; }
 
 /* --- Stats band --- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
-.stats .n { font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; color: #fff; letter-spacing: -.02em; }
-.stats .l { color: #9fb2c2; font-weight: 600; }
+.stats .n { font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; color: var(--white); letter-spacing: -.02em; }
+.stats .l { color: var(--on-dark-dim); font-weight: 600; }
 
 /* --- Split (about/bio) --- */
 .split { display: grid; grid-template-columns: 320px 1fr; gap: 48px; align-items: center; }
+/* Two equal columns. Must be a class, not an inline style — an inline
+   grid-template-columns outranks the media query and never collapses. */
+.split--even { grid-template-columns: 1fr 1fr; align-items: start; gap: 56px; }
 .headshot {
   aspect-ratio: 1; border-radius: var(--radius); overflow: hidden;
-  background: linear-gradient(160deg, #e8edf1, #cdd9e4); display: grid; place-items: center;
-  box-shadow: var(--shadow); color: var(--slate);
+  background: linear-gradient(160deg, var(--gray-100), var(--brand-200)); display: grid; place-items: center;
+  box-shadow: var(--shadow); color: var(--brand-800);   /* --slate is 4.2:1 on this gradient */
 }
 /* swap headshot background for url('/assets/img/owner.jpg') center/cover */
 .headshot .ph { text-align: center; font-size: .82rem; font-weight: 600; padding: 16px; }
 .bio .name { color: var(--navy); font-weight: 800; font-size: 1.4rem; }
-.bio .role { color: var(--accent-700); font-weight: 700; margin-bottom: 14px; }
+.bio .role { color: var(--brand-700); font-weight: 700; margin-bottom: 14px; }
 
 /* --- Testimonial --- */
 .quote { max-width: 760px; margin: 0 auto; text-align: center; }
 .quote blockquote { font-size: 1.4rem; line-height: 1.5; color: var(--navy); font-weight: 600; margin: 0 0 18px; }
-.quote blockquote::before { content: "“"; color: var(--accent); font-size: 2.4rem; line-height: 0; vertical-align: -0.2em; margin-right: .1em; }
+.quote blockquote::before { content: "“"; color: var(--brand); font-size: 2.4rem; line-height: 0; vertical-align: -0.2em; margin-right: .1em; }
 .quote cite { color: var(--slate); font-style: normal; font-weight: 600; }
 
 /* --- CTA band --- */
-.cta-band { background: var(--accent); color: #fff; text-align: center; }
-.cta-band h2 { color: #fff; }
-.cta-band p { color: rgba(255,255,255,.92); max-width: 50ch; margin-inline: auto; }
-.cta-band .btn--outline { background: #fff; color: var(--accent-700); border-color: #fff; }
+/* Brand blue, so the amber button is the one warm thing on the band and the
+   accent finally earns its place instead of covering a full bleed. */
+.cta-band { background: var(--brand-800); color: var(--on-dark-muted); text-align: center; }
+.cta-band h2 { color: var(--white); }
+.cta-band p { color: var(--on-dark-muted); max-width: 50ch; margin-inline: auto; }
+.cta-band .btn--primary { border-color: var(--white); }
+.cta-band .btn--outline { background: var(--white); color: var(--brand-700); border-color: var(--white); }
 .cta-band .btn--ghost { border-color: rgba(255,255,255,.7); }
 
 /* --- Forms --- */
@@ -195,47 +291,105 @@ img { max-width: 100%; display: block; }
 .form label { font-weight: 600; font-size: .9rem; color: var(--navy); display: block; margin-bottom: 6px; }
 .form input, .form select, .form textarea {
   width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
-  font: inherit; color: var(--ink); background: #fff;
+  font: inherit; color: var(--ink); background: var(--white);
 }
-.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--accent-700); border-color: var(--accent-700); }
 .form textarea { min-height: 130px; resize: vertical; }
+.field-error { color: var(--err); font-weight: 600; }
 .alert { padding: 14px 18px; border-radius: 10px; font-weight: 600; margin-bottom: 18px; }
-.alert--ok { background: #e7f6ef; color: #157347; border: 1px solid #b6e2cd; }
-.alert--err { background: #fdecea; color: #b42318; border: 1px solid #f5c2bd; }
+.alert--ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+.alert--err { background: var(--err-bg); color: var(--err); border: 1px solid var(--err-line); }
 
 /* --- Contact info list --- */
 .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; }
 .contact-list li { display: flex; gap: 14px; align-items: flex-start; }
-.contact-list svg { color: var(--accent); flex: none; margin-top: 3px; }
+.contact-list svg { color: var(--brand); flex: none; margin-top: 3px; }
 .contact-list .k { font-weight: 700; color: var(--navy); display: block; }
 .contact-list a { color: var(--ink); }
 
 /* --- Footer --- */
-.site-footer { background: var(--navy-deep); color: #9fb2c2; padding: 56px 0 28px; }
+.site-footer {
+  background: var(--navy-deep); color: var(--on-dark-dim); padding: 56px 0 28px;
+  border-top: 1px solid rgba(255,255,255,.08);   /* separates it from the CTA band */
+}
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
-.site-footer h4 { color: #fff; font-size: .95rem; margin: 0 0 14px; letter-spacing: .02em; }
-.site-footer a { color: #b9c7d4; }
-.site-footer a:hover { color: #fff; }
+.site-footer h4 { color: var(--white); font-size: .95rem; margin: 0 0 14px; letter-spacing: .02em; }
+.site-footer a { color: var(--on-dark-soft); }
+.site-footer a:hover { color: var(--white); }
 .footer-nav { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .footer-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-.footer-badges span { border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 5px 10px; font-size: .78rem; font-weight: 700; color: #cdd9e4; }
+.footer-badges span { border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 5px 10px; font-size: .78rem; font-weight: 700; color: var(--on-dark-muted); }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 36px; padding-top: 20px; font-size: .85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
-/* --- Responsive --- */
+/* --- Responsive ---
+   The full header needs ~1025px of track. Below that it sheds parts in order
+   of least value, so the logo and nav never have to compress. */
+@media (max-width: 1100px) {
+  .brand-tag { display: none; }
+  .nav { gap: 20px; }
+}
+@media (max-width: 980px) {
+  .header-cta .tel { display: none; }   /* click-to-call survives as far as it can */
+}
+
 @media (max-width: 860px) {
-  .nav, .header-cta .tel { display: none; }
+  :root { --header-h: 68px; --brand-h: 42px; }
+  :root.logo-offer { --header-h: 80px; --brand-h: 58px; --brand-footer-h: 68px; }
+  .nav { display: none; }
   .nav-toggle { display: block; }
   .site-header.open .nav {
     display: flex; flex-direction: column; gap: 0;
-    position: absolute; top: 72px; left: 0; right: 0; background: #fff;
+    position: absolute; top: var(--header-h); left: 0; right: 0; background: var(--white);
     border-bottom: 1px solid var(--line); padding: 8px 0;
   }
   .site-header.open .nav a { padding: 14px 24px; width: 100%; border-top: 1px solid var(--gray-50); }
   .grid--3, .grid--2, .stats { grid-template-columns: 1fr; }
   .stats { gap: 32px; }
-  .split { grid-template-columns: 1fr; gap: 28px; }
-  .headshot { max-width: 280px; }
+  .split, .split--even { grid-template-columns: 1fr; gap: 28px; }
+  .headshot { max-width: 280px; margin-inline: auto; }   /* centre once the split collapses */
   .form .row { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .section { padding: 60px 0; }
+}
+
+/* The header CTA is the last thing to give ground: below 560px it keeps its
+   place but drops to the short label, which fits alongside the logo and the
+   menu toggle all the way down to a 320px viewport. The aria-label on the
+   link keeps the accessible name "Request a Proposal" at every size. */
+.label-compact { display: none; }
+
+/* Gutters widen as the viewport narrows — a fixed 24px reads as cramped once
+   the type is the full width of the column. */
+@media (max-width: 720px) {
+  .container { padding: 0 clamp(22px, 7.5vw, 30px); }
+}
+
+@media (max-width: 560px) {
+  .header-inner { gap: 10px; }
+  .header-cta { gap: 8px; }
+  .header-cta .btn { padding: 10px 14px; font-size: .82rem; }
+  .header-cta .label-full { display: none; }
+  .header-cta .label-compact { display: inline; }
+
+  /* Headings scale with the viewport instead of sitting on a 2.1rem floor
+     that ran edge-to-edge on a phone. */
+  h1 { font-size: clamp(1.7rem, 8vw, 2.1rem); }
+  .lead { font-size: 1.05rem; }
+
+  /* Centred hero: symmetric margins read as intentional space rather than a
+     column that ran out of room. */
+  .hero-inner { padding-block: 60px 56px; text-align: center; }
+  .hero p { font-size: 1.02rem; margin-inline: auto; }
+  .hero-actions { justify-content: center; gap: 12px; }
+
+  /* Full-width CTAs read as deliberate; a short left-aligned button under a
+     collapsed two-column split reads as leftover. Body copy stays ranged left
+     — centring a six-line paragraph costs more than it gains. */
+  .hero-actions .btn, .bio .btn { width: 100%; justify-content: center; }
+
+  /* 2x2 grid — the flex wrap left a ragged 2/1/1 stack. */
+  .trust-strip .container { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+  .trust-strip .item { justify-content: center; font-size: .82rem; }
+
+  .section { padding: 52px 0; }
 }
